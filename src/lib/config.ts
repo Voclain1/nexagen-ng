@@ -1,7 +1,7 @@
 /** Site-wide constants. Anything that changes per environment comes from env vars. */
 export const siteConfig = {
   name: "Nexagen",
-  legalName: "Nexagen Digital",
+  legalName: "Nexagen Platforms Ltd",
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://nexagen.ng").replace(/\/$/, ""),
   description: "Nexagen designs high-performing websites, e-commerce stores and custom digital platforms for ambitious Nigerian businesses.",
   locale: "en_NG",
