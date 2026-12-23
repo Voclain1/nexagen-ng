@@ -21,7 +21,7 @@ export function Footer() {
       <Link href="/">Home</Link><Link href="/services/">Services</Link><Link href="/services/website-design/">Website design</Link><Link href="/web-design-company-lagos/">Web design in Lagos</Link><Link href="/work/">Work</Link><Link href="/about/">About</Link><Link href="/insights/">Insights</Link><Link href="/videos/">Videos</Link><Link href="/learn/">Learn</Link><Link href="/contact/">Contact</Link>
       <a href={`tel:${siteConfig.phone}`}>Call {siteConfig.phoneDisplay}</a><a href={`mailto:${siteConfig.email.hello}`}>{siteConfig.email.hello}</a>
     </div>
-    <small>© {new Date().getFullYear()} Nexagen Digital. Built in Nigeria.</small>
+    <small>© {new Date().getFullYear()} {siteConfig.legalName}. Built in Nigeria.</small>
   </div></footer>;
 }
 
