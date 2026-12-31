@@ -14,7 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const page = (path: string, lastModified?: string, extra: Partial<MetadataRoute.Sitemap[number]> = {}) => ({ url: absoluteUrl(path), ...(lastModified ? { lastModified } : {}), ...extra });
 
   return [
-    ...["/", "/services/", "/services/website-design/", "/services/custom-platforms/", "/web-design-company-lagos/", "/work/", "/about/", "/contact/"].map((p) => page(p)),
+    ...["/", "/services/", "/services/website-design/", "/services/custom-platforms/", "/web-design-company-lagos/", "/work/", "/about/", "/contact/", "/privacy/", "/terms/"].map((p) => page(p)),
     page("/insights/", newest(posts)),
     ...Array.from({ length: pageCount() - 1 }, (_, i) => page(`/insights/page/${i + 2}/`)),
     ...getCategories().filter((c) => published(getPostsByCategory(c.slug)).length).map((c) => page(`/insights/category/${c.slug}/`, newest(getPostsByCategory(c.slug)))),

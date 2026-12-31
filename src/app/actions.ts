@@ -28,7 +28,7 @@ export async function subscribe(_: FormState, form: FormData): Promise<FormState
   const email = normalizeEmail(text(form, "email", 254));
   if (!isEmail(email)) return { status: "error", message: "Enter a valid email address." };
   const result = await subscribeToNewsletter(email, text(form, "source", 100) || "site");
-  return result.ok ? { status: "success", message: "You’re in. New guides and tutorials will land in your inbox." } : { status: "error", message: "Something went wrong. Please try again." };
+  return result.ok ? { status: "success", message: "You’re in. New guides and tutorials will land in your inbox." } : { status: "error", message: "Sign-ups are temporarily unavailable. Please email hello@nexagen.ng and we will add you manually." };
 }
 
 export async function sendContact(_: FormState, form: FormData): Promise<FormState> {
