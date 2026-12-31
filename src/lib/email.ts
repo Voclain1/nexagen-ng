@@ -52,6 +52,12 @@ export function sendEnquiry(fields: Record<string, string>) {
 
 export function subscribeToNewsletter(email: string, source: string) {
   const audience = process.env.RESEND_AUDIENCE_ID;
-  if (!audience) return resend("/dev/newsletter", { email, source });
+  if (!audience) {
+    // Never silently drop a sign-up in production: report failure so the form
+    // tells the visitor to email us instead. Requires RESEND_API_KEY +
+    // RESEND_AUDIENCE_ID (and a verified nexagen.ng domain) in Vercel env.
+    if (isProduction) { console.error("[email] RESEND_AUDIENCE_ID is not set; newsletter sign-up not stored"); return Promise.resolve({ ok: false, dev: false }); }
+    return resend("/dev/newsletter", { email, source });
+  }
   return resend(`/audiences/${audience}/contacts`, { email, unsubscribed: false });
 }

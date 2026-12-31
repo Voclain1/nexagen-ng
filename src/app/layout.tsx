@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { JsonLd } from "@/components/seo";
-import { Footer, Header } from "@/components/site-shell";
+import { Footer, Header, WhatsAppFloat } from "@/components/site-shell";
 import { siteConfig } from "@/lib/config";
 import { organizationSchema, websiteSchema } from "@/lib/schema";
 import "./site.css";
@@ -28,6 +28,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return <html lang="en-NG"><body className={inter.variable}>
     <a href="#main" className="skip-link">Skip to content</a>
     <JsonLd data={[organizationSchema(), websiteSchema()]} />
-    <Header /><main id="main">{children}</main><Footer />
+    <Header /><main id="main">{children}</main><Footer /><WhatsAppFloat />
   </body></html>;
 }

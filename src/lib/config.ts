@@ -10,7 +10,8 @@ export const siteConfig = {
   phone: "+2349067084003",
   phoneDisplay: "+234 906 708 4003",
   whatsapp: "https://wa.me/2349067084003",
-  sameAs: [] as string[], // add LinkedIn, Instagram, YouTube, Google Business Profile URLs as they go live
+  socials: { facebook: "https://www.facebook.com/nexagenplatformsltd", instagram: "https://www.instagram.com/nexagen.ng/" },
+  sameAs: ["https://www.facebook.com/nexagenplatformsltd", "https://www.instagram.com/nexagen.ng/"] as string[],
   address: { locality: "Lagos", region: "Lagos", country: "NG" },
 } as const;
 
