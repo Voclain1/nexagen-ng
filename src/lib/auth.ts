@@ -15,14 +15,15 @@ const LINK_MINUTES = 20;
 
 type Payload = { email: string; purpose: "login" | "session"; exp: number; next?: string };
 
-function secret() {
+function secret(): string | null {
   const value = process.env.AUTH_SECRET;
   if (value && value.length >= 32) return value;
-  if (isProduction) throw new Error("AUTH_SECRET must be set (32+ characters) in production.");
+  if (isProduction) return null; // misconfigured: callers degrade gracefully, never 500 a page
   return "development-only-insecure-secret-change-me-please";
 }
+export const authConfigured = () => secret() !== null;
 
-const hmac = (data: string) => crypto.createHmac("sha256", secret()).update(data).digest("base64url");
+const hmac = (data: string) => { const key = secret(); return key ? crypto.createHmac("sha256", key).update(data).digest("base64url") : ""; };
 
 function sign(payload: Payload) {
   const body = Buffer.from(JSON.stringify(payload)).toString("base64url");
@@ -30,7 +31,7 @@ function sign(payload: Payload) {
 }
 
 function verify(token: string | undefined, purpose: Payload["purpose"]): Payload | null {
-  if (!token) return null;
+  if (!token || !authConfigured()) return null;
   const [body, signature] = token.split(".");
   if (!body || !signature) return null;
   const expected = Buffer.from(hmac(body));

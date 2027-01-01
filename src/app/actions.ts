@@ -1,6 +1,6 @@
 "use server";
 
-import { createLoginToken, isEmail, normalizeEmail, safeNext } from "@/lib/auth";
+import { authConfigured, createLoginToken, isEmail, normalizeEmail, safeNext } from "@/lib/auth";
 import { absoluteUrl, isProduction } from "@/lib/config";
 import { sendEnquiry, sendMagicLink, subscribeToNewsletter } from "@/lib/email";
 
@@ -14,9 +14,10 @@ export async function requestSignIn(_: FormState, form: FormData): Promise<FormS
   if (isBot(form)) return { status: "success", message: "Check your inbox." };
   const email = normalizeEmail(text(form, "email", 254));
   if (!isEmail(email)) return { status: "error", message: "Enter a valid email address." };
+  if (!authConfigured()) return { status: "error", message: "Sign-in is temporarily unavailable. Please email hello@nexagen.ng and we will send you the resource directly." };
   const link = absoluteUrl(`/api/auth/verify?token=${createLoginToken(email, safeNext(text(form, "next")))}`);
   const sent = await sendMagicLink(email, link);
-  if (!sent.ok) return { status: "error", message: "We couldn’t send the email. Please try again shortly." };
+  if (!sent.ok) return { status: "error", message: "We couldn’t send the email. Please try again shortly, or email hello@nexagen.ng and we will send you the resource directly." };
   if (form.get("newsletter") === "on") await subscribeToNewsletter(email, "sign-in");
   // In local development without an email provider, surface the link so the flow is testable.
   const devLink = !isProduction && sent.dev ? link.replace(absoluteUrl("/"), "/") : undefined;
